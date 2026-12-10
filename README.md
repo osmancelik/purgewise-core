@@ -5,6 +5,8 @@ The open-source engine, cleanup rules and CLI behind **Purgewise**, an original 
 > Status: early development (M0). Nothing here deletes anything yet.
 
 - Plan: [docs/PLAN.md](docs/PLAN.md)
+- Rule format: [docs/RULES.md](docs/RULES.md)
+- Testing: [docs/TESTING.md](docs/TESTING.md)
 - License: [Apache-2.0](LICENSE)
 
 ## Layout
@@ -15,6 +17,7 @@ The open-source engine, cleanup rules and CLI behind **Purgewise**, an original 
 | `crates/purgewise-engine` | Scanner, plan, executor, quarantine, journal |
 | `crates/purgewise-platform` | Windows / macOS / Linux integrations |
 | `crates/purgewise-cli` | The `purgewise` binary |
+| `crates/purgewise-testkit` | Sandbox fixtures and safety assertions (dev-only) |
 | `rules/` | Declarative TOML cleanup rules |
 
 ## Build

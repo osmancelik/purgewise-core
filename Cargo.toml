@@ -15,6 +15,7 @@ publish = false
 purgewise-rules = { path = "crates/purgewise-rules" }
 purgewise-engine = { path = "crates/purgewise-engine" }
 purgewise-platform = { path = "crates/purgewise-platform" }
+purgewise-testkit = { path = "crates/purgewise-testkit" }
 
 [workspace.lints.rust]
 unsafe_code = "deny"

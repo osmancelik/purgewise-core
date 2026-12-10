@@ -136,6 +136,40 @@ At scan time the engine additionally refuses any resolved path that falls
 inside the protected path list (system roots, user documents, `.ssh`, `.git`,
 keychains, ...).
 
+## Rule tests
+
+> Format defined now; the runner arrives with the scanner in M1.
+
+Each rule file can have a test file next to it with the same name and a
+`.test.toml` extension, e.g. `rules/browsers/chrome.test.toml`. Tests need no
+Rust: they describe a fake filesystem and what the rule must and must not match.
+They run inside the sandbox described in [TESTING.md](TESTING.md), so a test can
+never touch a real system, and Windows rules are tested on every OS.
+
+```toml
+[[case]]
+name = "cache in default and extra profiles"
+os = "windows"
+rules = ["chrome.cache"]
+
+# Files to create. A string, or a table with `path`, `size` (bytes) and `age_days`.
+files = [
+  "{LOCALAPPDATA}/Google/Chrome/User Data/Default/Cache/Cache_Data/f_000001",
+  { path = "{LOCALAPPDATA}/Google/Chrome/User Data/Profile 2/GPUCache/data_0", size = 4096 },
+  "{LOCALAPPDATA}/Google/Chrome/User Data/Default/Bookmarks",
+]
+
+# Exactly these must be planned for removal. Everything else must stay,
+# including the sandbox canaries.
+remove = [
+  "{LOCALAPPDATA}/Google/Chrome/User Data/Default/Cache/Cache_Data/f_000001",
+  "{LOCALAPPDATA}/Google/Chrome/User Data/Profile 2/GPUCache/data_0",
+]
+```
+
+Every new rule should come with at least one case, including a file that looks
+similar but must **not** be removed (like `Bookmarks` above).
+
 ## Translations
 
 `name` and `why` are written in English. Translations live in separate locale

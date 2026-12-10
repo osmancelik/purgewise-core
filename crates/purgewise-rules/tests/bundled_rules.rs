@@ -1,4 +1,5 @@
 //! Every rule file shipped in `rules/` must parse and validate.
+//! Rule test files (`*.test.toml`) are skipped here; they are run by the engine tests.
 
 use std::path::{Path, PathBuf};
 
@@ -7,7 +8,9 @@ fn rule_files(dir: &Path, out: &mut Vec<PathBuf>) {
         let path = entry.expect("dir entry").path();
         if path.is_dir() {
             rule_files(&path, out);
-        } else if path.extension().is_some_and(|e| e == "toml") {
+        } else if path.extension().is_some_and(|e| e == "toml")
+            && !path.to_string_lossy().ends_with(".test.toml")
+        {
             out.push(path);
         }
     }

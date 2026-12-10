@@ -1,23 +1,19 @@
 //! OS-specific integrations behind a common interface.
 
-/// The operating system family this build targets.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Os {
-    Windows,
-    MacOs,
-    Linux,
-    Other,
-}
+pub mod resolver;
 
-/// Returns the operating system family of the current build.
-pub const fn current_os() -> Os {
+pub use purgewise_rules::Os;
+pub use resolver::{PathResolver, resolve_path};
+
+/// Returns the operating system of the current build, if it is supported.
+pub const fn current_os() -> Option<Os> {
     if cfg!(target_os = "windows") {
-        Os::Windows
+        Some(Os::Windows)
     } else if cfg!(target_os = "macos") {
-        Os::MacOs
+        Some(Os::Macos)
     } else if cfg!(target_os = "linux") {
-        Os::Linux
+        Some(Os::Linux)
     } else {
-        Os::Other
+        None
     }
 }

@@ -1,0 +1,24 @@
+[package]
+name = "purgewise-testkit"
+description = "Sandbox filesystem fixtures and safety assertions for Purgewise tests. Dev-only."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+
+[dependencies]
+purgewise-platform.workspace = true
+purgewise-rules.workspace = true
+tempfile = "3"
+
+[target.'cfg(windows)'.dependencies]
+junction = "1"
+
+[dev-dependencies]
+insta = "1"
+
+[lints]
+workspace = true

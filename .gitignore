@@ -5,3 +5,5 @@
 Thumbs.db
 .idea/
 .vscode/
+*.pending-snap
+*.snap.new

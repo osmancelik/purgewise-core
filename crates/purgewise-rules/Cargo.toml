@@ -15,5 +15,8 @@ serde = { version = "1", features = ["derive"] }
 thiserror = "2"
 toml = "0.8"
 
+[dev-dependencies]
+proptest = "1"
+
 [lints]
 workspace = true
