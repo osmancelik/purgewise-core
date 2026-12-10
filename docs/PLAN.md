@@ -1,6 +1,6 @@
 # Purgewise — Project Plan
 
-> Status: **Plan v1.0** (2026-12-10). This is the public plan for `purgewise-core`: the open-source engine, cleanup rules and CLI behind Purgewise.
+> Status: **Plan v1.1** (2026-12-10). This is the public plan for `purgewise-core`: the open-source engine, cleanup rules and CLI behind Purgewise.
 
 ## Contents
 1. Vision and principles
@@ -17,6 +17,7 @@
 12. Community
 13. Roadmap
 14. Risks
+15. Ecosystem and competition
 
 ---
 
@@ -35,7 +36,8 @@ Purgewise is an **original**, cross-platform (Windows, macOS, Linux) system clea
 
 **Positioning (differentiators):**
 - **Transparency:** human-readable rules; for each item, show *why* it can be removed, its *size* and its *risk*; **zero telemetry**.
-- **Undo:** every operation is journaled and can be reverted from quarantine.
+- **Undo:** every operation is journaled and can be reverted from quarantine. This is the headline differentiator.
+- **Launch message:** *"Regret a cleanup? Undo it."* Undo and quarantine lead all launch material.
 - **Developer mode:** advanced view and developer-focused targets.
 
 ## 3. Feature scope
@@ -48,6 +50,7 @@ Purgewise is an **original**, cross-platform (Windows, macOS, Linux) system clea
 | Dry-run and restore | Every scan produces a plan to review; cleaned items go to quarantine and can be restored |
 | Startup manager | List startup items and **disable/enable only** (never delete) |
 | Disk analysis | Folder size visualization (treemap), largest files |
+| Disk health | SMART status in plain language (via smartmontools data), as a tab in the GUI |
 | CLI | `purgewise scan`, `purgewise clean --dry-run`, etc. |
 
 ### v1.x
@@ -100,9 +103,9 @@ Rationale: small binaries and low RAM (important for a cleaner's image), memory 
 ```
 
 **Components**
-- **Rule engine:** declarative TOML rules. Each rule has a risk level: `safe`, `review`, `risky`.
+- **Rule engine:** declarative TOML rules. Each rule has a risk level: `safe`, `review`, `risky`. The schema is versioned and leaves room for a rule *kind* (cleanup today; settings tweaks and app equivalents later) so future tools share the same format, lint and PR flow.
 - **Scanner:** strictly read-only; produces a `CleanPlan` (items, sizes, reasons, risk). Parallel with `rayon`.
-- **Executor:** only acts on a confirmed plan; moves items to **quarantine**, writes a **journal** and supports **undo**.
+- **Executor:** only acts on a confirmed plan; moves items to **quarantine**, writes a **journal** and supports **undo**. The journal is a generic **reversible operation** log: every operation records an `apply` and a `revert` step. File quarantine is the first operation type; settings and registry changes (future Tweaks) reuse the same mechanism. This is designed in M1.
 - **Platform modules:** OS-specific code behind traits.
 - **Shared API:** the same engine API is used by the CLI and the desktop app.
 
@@ -138,7 +141,7 @@ paths = ["Cache/Cache_Data", "Code Cache", "GPUCache"]
 | macOS | 12 Monterey+ | Universal (Intel + Apple Silicon) | **Full Disk Access onboarding** (TCC); SIP-protected paths excluded |
 | Linux | Ubuntu 22.04+, Fedora 39+, Debian 12+, Arch | x64 (ARM64 later) | Wayland and X11; polkit for elevation |
 
-**All three platforms at launch**, with core + CLI delivered first.
+Core + CLI ship on **all three platforms** first. The **GUI ships on Windows and Linux first** (where the main open-core competitor has no GUI), with the **macOS GUI right after**.
 
 Initial target inventory (each verified against official docs before becoming a rule):
 - **Windows:** `%TEMP%`, `C:\Windows\Temp`, Recycle Bin (Shell API), Windows Update download cache, Delivery Optimization cache, thumbnail/icon cache, WER reports and minidumps; startup from Run keys, Startup folders, Task Scheduler (list + disable).
@@ -173,7 +176,7 @@ purgewise-core/
 - Manual release testing on clean VMs (Win 10/11, last two macOS versions, Ubuntu LTS + Fedora).
 
 ## 10. CI/CD and workflow
-- **GitHub Actions**, 3-OS matrix: `cargo fmt --check`, `clippy`, tests, rule lint.
+- **GitHub Actions**: `cargo fmt --check`, `clippy`, tests, rule lint. Linux and Windows run on every push/PR; while the repository is private, macOS runs weekly and on manual dispatch (back on every push once public).
 - **cargo-deny** for licenses, advisories and duplicate dependencies.
 - **Signed release builds on tag.**
 - **Conventional Commits**, protected `main`, squash merge, **release-please** for versioning and changelogs.
@@ -201,7 +204,7 @@ purgewise-core/
 |---|---|---|
 | **M0 — Skeleton** | Repos, licenses, workspace, CI, lint, contribution docs | 2–3 weeks |
 | **M1 — Core + CLI alpha** | Rule schema, scanner, plan, executor, quarantine/undo, first rules on 3 OSes; repository goes public | 4–6 weeks |
-| **M2 — GUI beta** | Tauri app: scan, preview, clean, restore, startup manager, disk analysis | 4–6 weeks |
+| **M2 — GUI beta** | Tauri app on Windows + Linux (macOS right after): scan, preview, clean, restore, startup manager, disk analysis, disk health tab | 4–6 weeks |
 | **M3 — v1.0 launch** | Signing, notarization, store/package channels, updater, website | — |
 
 ## 14. Risks
@@ -209,3 +212,15 @@ purgewise-core/
 - **Antivirus false positives** → code signing, consistent publisher identity, vendor whitelisting requests.
 - **Trademark/legal** → no use of competitor names or look-alike UI; comparative mentions only.
 - **Platform changes** (macOS permissions, browser profile paths) → rules updated independently of the app.
+
+## 15. Ecosystem and competition
+
+**Differentiation:** quarantine + undo for everything, human-readable TOML rules with a *why* for each item, Apache-2.0, single Rust binary.
+
+**Originality:** we never read, reference or copy GPL-licensed cleaner code or rules (e.g. Mole, BleachBit). Rules come from official documentation and our own research. Claims about other tools are verified before they are published.
+
+**Future tools on the same engine** (scan → preview → confirm → journal → undo), sharing the rule format, lint and contribution flow:
+- **Tweaks:** reversible Windows privacy and debloat settings (v1.x).
+- **Move:** app inventory, portable install manifests and a community app-equivalents catalog.
+
+**Focus rule:** no new tool starts before Purgewise v1.0 (M3).
