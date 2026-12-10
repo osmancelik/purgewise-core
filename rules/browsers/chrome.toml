@@ -1,0 +1,38 @@
+# Google Chrome
+# Format: see docs/RULES.md.
+
+schema = 1
+
+[app]
+id = "chrome"
+name = "Google Chrome"
+detect.windows = "{LOCALAPPDATA}/Google/Chrome/User Data"
+detect.macos = "{APP_SUPPORT}/Google/Chrome"
+detect.linux = "{XDG_CONFIG}/google-chrome"
+processes = { windows = ["chrome.exe"], macos = ["Google Chrome"], linux = ["chrome"] }
+
+[[rule]]
+id = "chrome.cache"
+name = "Cache"
+category = "browser"
+risk = "safe"
+why = "Cached web content. Chrome downloads it again when needed."
+requires_closed = true
+
+  [[rule.target]]
+  os = "windows"
+  root = "{LOCALAPPDATA}/Google/Chrome/User Data"
+  profiles = ["Default", "Profile *"]
+  paths = ["Cache/Cache_Data/**", "Code Cache/**", "GPUCache/**"]
+
+  [[rule.target]]
+  os = "macos"
+  root = "{CACHES}/Google/Chrome"
+  profiles = ["Default", "Profile *"]
+  paths = ["Cache/**", "Code Cache/**"]
+
+  [[rule.target]]
+  os = "linux"
+  root = "{XDG_CACHE}/google-chrome"
+  profiles = ["Default", "Profile *"]
+  paths = ["Cache/**", "Code Cache/**"]
