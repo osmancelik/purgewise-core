@@ -1,0 +1,46 @@
+# Normalize line endings: store LF in the repo, check out LF on every OS.
+* text=auto eol=lf
+
+# Source and config (explicit, so detection never guesses wrong)
+*.rs        text eol=lf diff=rust
+*.toml      text eol=lf
+*.md        text eol=lf diff=markdown
+*.json      text eol=lf
+*.yml       text eol=lf
+*.yaml      text eol=lf
+*.ts        text eol=lf
+*.js        text eol=lf
+*.svelte    text eol=lf
+*.html      text eol=lf diff=html
+*.css       text eol=lf diff=css
+*.sh        text eol=lf
+
+# Windows-only scripts need CRLF
+*.bat       text eol=crlf
+*.cmd       text eol=crlf
+*.ps1       text eol=crlf
+
+# Lockfiles: text, but don't show noisy diffs
+Cargo.lock        text eol=lf -diff linguist-generated
+package-lock.json text eol=lf -diff linguist-generated
+pnpm-lock.yaml    text eol=lf -diff linguist-generated
+
+# Binary files
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.icns  binary
+*.webp  binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.otf   binary
+*.zip   binary
+*.gz    binary
+*.exe   binary
+*.dll   binary
+*.msi   binary
+*.dmg   binary
+*.pdf   binary
