@@ -5,9 +5,9 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
-  # Nightly run covers macOS while the repository is private.
+  # Weekly run (Monday 03:00 UTC) covers macOS while the repository is private.
   schedule:
-    - cron: "0 3 * * *"
+    - cron: "0 3 * * 1"
 
 permissions:
   contents: read
@@ -35,7 +35,7 @@ jobs:
 
   # Clippy and tests (including rule validation).
   # macOS minutes are expensive on private repositories, so macOS only runs on
-  # the nightly schedule and manual dispatch. When the repository becomes
+  # the weekly schedule and manual dispatch. When the repository becomes
   # public, replace the expression with: [ubuntu-latest, windows-latest, macos-latest]
   test:
     name: test (${{ matrix.os }})
