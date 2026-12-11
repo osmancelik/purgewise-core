@@ -5,7 +5,8 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
-  # Weekly run (Monday 03:00 UTC) covers macOS while the repository is private.
+  # Weekly run (Monday 03:00 UTC) catches new RustSec advisories and toolchain
+  # breakage even when nothing is pushed.
   schedule:
     - cron: "0 3 * * 1"
 
@@ -33,16 +34,13 @@ jobs:
       - run: cargo fmt --all --check
       - uses: EmbarkStudios/cargo-deny-action@v2
 
-  # Clippy and tests (including rule validation).
-  # macOS minutes are expensive on private repositories, so macOS only runs on
-  # the weekly schedule and manual dispatch. When the repository becomes
-  # public, replace the expression with: [ubuntu-latest, windows-latest, macos-latest]
+  # Clippy and tests (including rule validation) on all three desktop platforms.
   test:
     name: test (${{ matrix.os }})
     strategy:
       fail-fast: false
       matrix:
-        os: ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '["ubuntu-latest","windows-latest","macos-latest"]' || '["ubuntu-latest","windows-latest"]') }}
+        os: [ubuntu-latest, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
