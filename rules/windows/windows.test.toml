@@ -1,0 +1,33 @@
+# Tests for windows.toml. Format: see docs/RULES.md#rule-tests.
+
+[[case]]
+name = "temp: only files untouched for a week"
+os = "windows"
+rules = ["windows.temp"]
+files = [
+  { path = "{TEMP}/old-installer.log", age_days = 30 },
+  { path = "{TEMP}/setup-1234/payload.cab", size = 4096, age_days = 8 },
+  "{TEMP}/in-use-today.tmp",
+  { path = "{TEMP}/recent/file.tmp", age_days = 2 },
+]
+remove = [
+  "{TEMP}/old-installer.log",
+  "{TEMP}/setup-1234/payload.cab",
+]
+
+[[case]]
+name = "error reports and crash dumps"
+os = "windows"
+rules = ["windows.error_reports", "windows.crash_dumps"]
+files = [
+  "{LOCALAPPDATA}/Microsoft/Windows/WER/ReportArchive/AppCrash_app.exe_1/Report.wer",
+  "{LOCALAPPDATA}/Microsoft/Windows/WER/ReportQueue/AppHang_app.exe_2/Report.wer",
+  "{LOCALAPPDATA}/Microsoft/Windows/WER/Temp/keep.xml",
+  { path = "{LOCALAPPDATA}/CrashDumps/app.exe.1234.dmp", size = 65536 },
+  "{LOCALAPPDATA}/CrashDumps/notes.txt",
+]
+remove = [
+  "{LOCALAPPDATA}/CrashDumps/app.exe.1234.dmp",
+  "{LOCALAPPDATA}/Microsoft/Windows/WER/ReportArchive/AppCrash_app.exe_1/Report.wer",
+  "{LOCALAPPDATA}/Microsoft/Windows/WER/ReportQueue/AppHang_app.exe_2/Report.wer",
+]

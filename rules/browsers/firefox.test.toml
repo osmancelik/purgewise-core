@@ -1,0 +1,40 @@
+# Tests for firefox.toml. Format: see docs/RULES.md#rule-tests.
+
+[[case]]
+name = "windows: cache2 in the local profile, profile data untouched"
+os = "windows"
+rules = ["firefox.cache"]
+files = [
+  "{APPDATA}/Mozilla/Firefox/profiles.ini",
+  "{APPDATA}/Mozilla/Firefox/Profiles/ab12cd34.default-release/places.sqlite",
+  "{LOCALAPPDATA}/Mozilla/Firefox/Profiles/ab12cd34.default-release/cache2/entries/0A1B2C",
+  "{LOCALAPPDATA}/Mozilla/Firefox/Profiles/ab12cd34.default-release/cache2/index",
+  "{LOCALAPPDATA}/Mozilla/Firefox/Profiles/ab12cd34.default-release/startupCache/startupCache.8.little",
+]
+remove = [
+  "{LOCALAPPDATA}/Mozilla/Firefox/Profiles/ab12cd34.default-release/cache2/entries/0A1B2C",
+  "{LOCALAPPDATA}/Mozilla/Firefox/Profiles/ab12cd34.default-release/cache2/index",
+]
+
+[[case]]
+name = "macos: cache2 under Caches"
+os = "macos"
+rules = ["firefox.cache"]
+files = [
+  "{APP_SUPPORT}/Firefox/profiles.ini",
+  "{CACHES}/Firefox/Profiles/ab12cd34.default-release/cache2/entries/0A1B2C",
+  "{CACHES}/Firefox/Profiles/ab12cd34.default-release/thumbnails/keep.png",
+]
+remove = ["{CACHES}/Firefox/Profiles/ab12cd34.default-release/cache2/entries/0A1B2C"]
+
+[[case]]
+name = "linux: cache2 under XDG cache"
+os = "linux"
+rules = ["firefox.cache"]
+files = [
+  "{HOME}/.mozilla/firefox/profiles.ini",
+  "{HOME}/.mozilla/firefox/ab12cd34.default-release/places.sqlite",
+  "{XDG_CACHE}/mozilla/firefox/ab12cd34.default-release/cache2/entries/0A1B2C",
+  "{XDG_CACHE}/mozilla/firefox/ab12cd34.default-release/safebrowsing/keep",
+]
+remove = ["{XDG_CACHE}/mozilla/firefox/ab12cd34.default-release/cache2/entries/0A1B2C"]

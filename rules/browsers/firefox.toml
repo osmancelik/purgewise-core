@@ -1,0 +1,41 @@
+# Mozilla Firefox
+# Format: see docs/RULES.md.
+# Firefox keeps its disk cache (cache2) in a "local" profile directory that is
+# separate from the profile itself; about:cache shows the exact path.
+# https://support.mozilla.org/kb/profiles-where-firefox-stores-user-data
+
+schema = 1
+
+[app]
+id = "firefox"
+name = "Mozilla Firefox"
+detect.windows = "{APPDATA}/Mozilla/Firefox"
+detect.macos = "{APP_SUPPORT}/Firefox"
+detect.linux = "{HOME}/.mozilla/firefox"
+processes = { windows = ["firefox.exe"], macos = ["firefox"], linux = ["firefox"] }
+
+[[rule]]
+id = "firefox.cache"
+name = "Cache"
+category = "browser"
+risk = "safe"
+why = "Cached web content (cache2). Firefox downloads it again when needed."
+requires_closed = true
+
+  [[rule.target]]
+  os = "windows"
+  root = "{LOCALAPPDATA}/Mozilla/Firefox/Profiles"
+  profiles = ["*"]
+  paths = ["cache2/**"]
+
+  [[rule.target]]
+  os = "macos"
+  root = "{CACHES}/Firefox/Profiles"
+  profiles = ["*"]
+  paths = ["cache2/**"]
+
+  [[rule.target]]
+  os = "linux"
+  root = "{XDG_CACHE}/mozilla/firefox"
+  profiles = ["*"]
+  paths = ["cache2/**"]

@@ -1,0 +1,18 @@
+# Tests for linux.toml. Format: see docs/RULES.md#rule-tests.
+
+[[case]]
+name = "thumbnails of every size and failure records"
+os = "linux"
+rules = ["linux.thumbnails"]
+files = [
+  "{XDG_CACHE}/thumbnails/normal/0a1b2c3d.png",
+  "{XDG_CACHE}/thumbnails/large/0a1b2c3d.png",
+  "{XDG_CACHE}/thumbnails/fail/gnome-thumbnail-factory/0a1b2c3d.png",
+  "{XDG_CACHE}/thumbnails/README",
+  "{XDG_CACHE}/other-app/keep.png",
+]
+remove = [
+  "{XDG_CACHE}/thumbnails/fail/gnome-thumbnail-factory/0a1b2c3d.png",
+  "{XDG_CACHE}/thumbnails/large/0a1b2c3d.png",
+  "{XDG_CACHE}/thumbnails/normal/0a1b2c3d.png",
+]

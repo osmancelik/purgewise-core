@@ -1,0 +1,40 @@
+# Brave
+# Format: see docs/RULES.md.
+# Brave is Chromium-based and uses the Chromium user data layout:
+# https://chromium.googlesource.com/chromium/src/+/HEAD/docs/user_data_dir.md
+
+schema = 1
+
+[app]
+id = "brave"
+name = "Brave"
+detect.windows = "{LOCALAPPDATA}/BraveSoftware/Brave-Browser/User Data"
+detect.macos = "{APP_SUPPORT}/BraveSoftware/Brave-Browser"
+detect.linux = "{XDG_CONFIG}/BraveSoftware/Brave-Browser"
+processes = { windows = ["brave.exe"], macos = ["Brave Browser"], linux = ["brave"] }
+
+[[rule]]
+id = "brave.cache"
+name = "Cache"
+category = "browser"
+risk = "safe"
+why = "Cached web content. Brave downloads it again when needed."
+requires_closed = true
+
+  [[rule.target]]
+  os = "windows"
+  root = "{LOCALAPPDATA}/BraveSoftware/Brave-Browser/User Data"
+  profiles = ["Default", "Profile *"]
+  paths = ["Cache/Cache_Data/**", "Code Cache/**", "GPUCache/**"]
+
+  [[rule.target]]
+  os = "macos"
+  root = "{CACHES}/BraveSoftware/Brave-Browser"
+  profiles = ["Default", "Profile *"]
+  paths = ["Cache/**", "Code Cache/**"]
+
+  [[rule.target]]
+  os = "linux"
+  root = "{XDG_CACHE}/BraveSoftware/Brave-Browser"
+  profiles = ["Default", "Profile *"]
+  paths = ["Cache/**", "Code Cache/**"]

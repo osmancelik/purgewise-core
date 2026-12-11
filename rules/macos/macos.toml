@@ -1,0 +1,34 @@
+# macOS (per-user locations)
+# Format: see docs/RULES.md.
+
+schema = 1
+
+[app]
+id = "macos"
+name = "macOS"
+
+[[rule]]
+id = "macos.temp"
+name = "Temporary files"
+category = "system"
+risk = "safe"
+why = "Files programs left in your temporary folder. Only files untouched for a week are included, so files in use are not."
+
+  [[rule.target]]
+  os = "macos"
+  root = "{TEMP}"
+  paths = ["**"]
+  min_age = "7d"
+
+[[rule]]
+id = "macos.crash_reports"
+name = "Crash reports"
+category = "system"
+risk = "safe"
+why = "Reports about past app crashes. Apps keep working without them."
+
+  # https://developer.apple.com/documentation/xcode/acquiring-crash-reports-and-diagnostic-logs
+  [[rule.target]]
+  os = "macos"
+  root = "{LOGS}/DiagnosticReports"
+  paths = ["**"]

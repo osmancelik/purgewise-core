@@ -1,0 +1,40 @@
+# Microsoft Edge
+# Format: see docs/RULES.md.
+# Edge is Chromium-based and uses the Chromium user data layout:
+# https://chromium.googlesource.com/chromium/src/+/HEAD/docs/user_data_dir.md
+
+schema = 1
+
+[app]
+id = "edge"
+name = "Microsoft Edge"
+detect.windows = "{LOCALAPPDATA}/Microsoft/Edge/User Data"
+detect.macos = "{APP_SUPPORT}/Microsoft Edge"
+detect.linux = "{XDG_CONFIG}/microsoft-edge"
+processes = { windows = ["msedge.exe"], macos = ["Microsoft Edge"], linux = ["msedge"] }
+
+[[rule]]
+id = "edge.cache"
+name = "Cache"
+category = "browser"
+risk = "safe"
+why = "Cached web content. Edge downloads it again when needed."
+requires_closed = true
+
+  [[rule.target]]
+  os = "windows"
+  root = "{LOCALAPPDATA}/Microsoft/Edge/User Data"
+  profiles = ["Default", "Profile *"]
+  paths = ["Cache/Cache_Data/**", "Code Cache/**", "GPUCache/**"]
+
+  [[rule.target]]
+  os = "macos"
+  root = "{CACHES}/Microsoft Edge"
+  profiles = ["Default", "Profile *"]
+  paths = ["Cache/**", "Code Cache/**"]
+
+  [[rule.target]]
+  os = "linux"
+  root = "{XDG_CACHE}/microsoft-edge"
+  profiles = ["Default", "Profile *"]
+  paths = ["Cache/**", "Code Cache/**"]

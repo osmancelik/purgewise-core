@@ -1,0 +1,50 @@
+# Tests for edge.toml. Format: see docs/RULES.md#rule-tests.
+
+[[case]]
+name = "windows: cache in default and extra profiles"
+os = "windows"
+rules = ["edge.cache"]
+files = [
+  "{LOCALAPPDATA}/Microsoft/Edge/User Data/Default/Cache/Cache_Data/f_000001",
+  { path = "{LOCALAPPDATA}/Microsoft/Edge/User Data/Profile 1/Code Cache/js/index", size = 2048 },
+  "{LOCALAPPDATA}/Microsoft/Edge/User Data/Default/GPUCache/data_0",
+  # Look similar, must stay.
+  "{LOCALAPPDATA}/Microsoft/Edge/User Data/Default/Bookmarks",
+  "{LOCALAPPDATA}/Microsoft/Edge/User Data/Default/Network/Cookies",
+  "{LOCALAPPDATA}/Microsoft/Edge/User Data/Guest Profile/Cache/Cache_Data/f_000001",
+]
+remove = [
+  "{LOCALAPPDATA}/Microsoft/Edge/User Data/Default/Cache/Cache_Data/f_000001",
+  "{LOCALAPPDATA}/Microsoft/Edge/User Data/Default/GPUCache/data_0",
+  "{LOCALAPPDATA}/Microsoft/Edge/User Data/Profile 1/Code Cache/js/index",
+]
+
+[[case]]
+name = "macos: cache under Caches"
+os = "macos"
+rules = ["edge.cache"]
+files = [
+  "{APP_SUPPORT}/Microsoft Edge/Default/Bookmarks",
+  "{CACHES}/Microsoft Edge/Default/Cache/Cache_Data/f_000001",
+  "{CACHES}/Microsoft Edge/Profile 2/Code Cache/wasm/index",
+  "{CACHES}/Microsoft Edge/Crashpad/settings.dat",
+]
+remove = [
+  "{CACHES}/Microsoft Edge/Default/Cache/Cache_Data/f_000001",
+  "{CACHES}/Microsoft Edge/Profile 2/Code Cache/wasm/index",
+]
+
+[[case]]
+name = "linux: cache under XDG cache"
+os = "linux"
+rules = ["edge.cache"]
+files = [
+  "{XDG_CONFIG}/microsoft-edge/Default/Bookmarks",
+  "{XDG_CACHE}/microsoft-edge/Default/Cache/Cache_Data/f_000001",
+  "{XDG_CACHE}/microsoft-edge/Profile 1/Code Cache/js/index",
+  "{XDG_CACHE}/microsoft-edge/Default/Other/keep",
+]
+remove = [
+  "{XDG_CACHE}/microsoft-edge/Default/Cache/Cache_Data/f_000001",
+  "{XDG_CACHE}/microsoft-edge/Profile 1/Code Cache/js/index",
+]

@@ -1,0 +1,50 @@
+# Tests for brave.toml. Format: see docs/RULES.md#rule-tests.
+
+[[case]]
+name = "windows: cache in default and extra profiles"
+os = "windows"
+rules = ["brave.cache"]
+files = [
+  "{LOCALAPPDATA}/BraveSoftware/Brave-Browser/User Data/Default/Cache/Cache_Data/f_000001",
+  { path = "{LOCALAPPDATA}/BraveSoftware/Brave-Browser/User Data/Profile 1/Code Cache/js/index", size = 2048 },
+  "{LOCALAPPDATA}/BraveSoftware/Brave-Browser/User Data/Default/GPUCache/data_0",
+  # Look similar, must stay.
+  "{LOCALAPPDATA}/BraveSoftware/Brave-Browser/User Data/Default/Bookmarks",
+  "{LOCALAPPDATA}/BraveSoftware/Brave-Browser/User Data/Default/Network/Cookies",
+  "{LOCALAPPDATA}/BraveSoftware/Brave-Browser/User Data/Guest Profile/Cache/Cache_Data/f_000001",
+]
+remove = [
+  "{LOCALAPPDATA}/BraveSoftware/Brave-Browser/User Data/Default/Cache/Cache_Data/f_000001",
+  "{LOCALAPPDATA}/BraveSoftware/Brave-Browser/User Data/Default/GPUCache/data_0",
+  "{LOCALAPPDATA}/BraveSoftware/Brave-Browser/User Data/Profile 1/Code Cache/js/index",
+]
+
+[[case]]
+name = "macos: cache under Caches"
+os = "macos"
+rules = ["brave.cache"]
+files = [
+  "{APP_SUPPORT}/BraveSoftware/Brave-Browser/Default/Bookmarks",
+  "{CACHES}/BraveSoftware/Brave-Browser/Default/Cache/Cache_Data/f_000001",
+  "{CACHES}/BraveSoftware/Brave-Browser/Profile 2/Code Cache/wasm/index",
+  "{CACHES}/BraveSoftware/Brave-Browser/Crashpad/settings.dat",
+]
+remove = [
+  "{CACHES}/BraveSoftware/Brave-Browser/Default/Cache/Cache_Data/f_000001",
+  "{CACHES}/BraveSoftware/Brave-Browser/Profile 2/Code Cache/wasm/index",
+]
+
+[[case]]
+name = "linux: cache under XDG cache"
+os = "linux"
+rules = ["brave.cache"]
+files = [
+  "{XDG_CONFIG}/BraveSoftware/Brave-Browser/Default/Bookmarks",
+  "{XDG_CACHE}/BraveSoftware/Brave-Browser/Default/Cache/Cache_Data/f_000001",
+  "{XDG_CACHE}/BraveSoftware/Brave-Browser/Profile 1/Code Cache/js/index",
+  "{XDG_CACHE}/BraveSoftware/Brave-Browser/Default/Other/keep",
+]
+remove = [
+  "{XDG_CACHE}/BraveSoftware/Brave-Browser/Default/Cache/Cache_Data/f_000001",
+  "{XDG_CACHE}/BraveSoftware/Brave-Browser/Profile 1/Code Cache/js/index",
+]

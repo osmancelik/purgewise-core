@@ -1,0 +1,21 @@
+# Linux desktop (per-user locations)
+# Format: see docs/RULES.md.
+
+schema = 1
+
+[app]
+id = "linux"
+name = "Linux"
+
+[[rule]]
+id = "linux.thumbnails"
+name = "Thumbnails"
+category = "system"
+risk = "safe"
+why = "Preview images of your files. File managers create them again when needed."
+
+  # https://specifications.freedesktop.org/thumbnail-spec/latest/
+  [[rule.target]]
+  os = "linux"
+  root = "{XDG_CACHE}/thumbnails"
+  paths = ["normal/**", "large/**", "x-large/**", "xx-large/**", "fail/**"]

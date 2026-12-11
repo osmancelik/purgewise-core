@@ -1,0 +1,25 @@
+# Tests for macos.toml. Format: see docs/RULES.md#rule-tests.
+
+[[case]]
+name = "temp: only files untouched for a week"
+os = "macos"
+rules = ["macos.temp"]
+files = [
+  { path = "{TEMP}/com.example.app/old.tmp", age_days = 10 },
+  "{TEMP}/com.example.app/new.tmp",
+]
+remove = ["{TEMP}/com.example.app/old.tmp"]
+
+[[case]]
+name = "crash reports"
+os = "macos"
+rules = ["macos.crash_reports"]
+files = [
+  "{LOGS}/DiagnosticReports/Example-2026-12-01-101010.ips",
+  "{LOGS}/DiagnosticReports/Retired/Old-2026-11-01-101010.ips",
+  "{LOGS}/com.example.app/app.log",
+]
+remove = [
+  "{LOGS}/DiagnosticReports/Example-2026-12-01-101010.ips",
+  "{LOGS}/DiagnosticReports/Retired/Old-2026-11-01-101010.ips",
+]

@@ -1,0 +1,48 @@
+# Windows (per-user locations only; machine-wide locations need elevation)
+# Format: see docs/RULES.md.
+
+schema = 1
+
+[app]
+id = "windows"
+name = "Windows"
+
+[[rule]]
+id = "windows.temp"
+name = "Temporary files"
+category = "system"
+risk = "safe"
+why = "Files programs left in your temporary folder. Only files untouched for a week are included, so files in use are not."
+
+  [[rule.target]]
+  os = "windows"
+  root = "{TEMP}"
+  paths = ["**"]
+  min_age = "7d"
+
+[[rule]]
+id = "windows.error_reports"
+name = "Error reports"
+category = "system"
+risk = "safe"
+why = "Windows Error Reporting files about past program crashes, kept for sending to Microsoft. Programs keep working without them."
+
+  # https://learn.microsoft.com/windows/win32/wer/wer-settings
+  [[rule.target]]
+  os = "windows"
+  root = "{LOCALAPPDATA}/Microsoft/Windows/WER"
+  paths = ["ReportArchive/**", "ReportQueue/**"]
+
+[[rule]]
+id = "windows.crash_dumps"
+name = "Crash dumps"
+category = "system"
+risk = "safe"
+why = "Memory dumps written when a program crashed. Only useful for debugging that crash."
+
+  # Default DumpFolder of WER LocalDumps:
+  # https://learn.microsoft.com/windows/win32/wer/collecting-user-mode-dumps
+  [[rule.target]]
+  os = "windows"
+  root = "{LOCALAPPDATA}/CrashDumps"
+  paths = ["*.dmp"]
