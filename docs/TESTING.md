@@ -62,5 +62,13 @@ sb.assert_only_removed(&["{LOCALAPPDATA}/App/Cache/a.bin"]);
 - **Property tests:** `proptest` checks that no rule path can escape its root
   (`crates/purgewise-rules/tests/path_properties.rs`).
 - **Snapshots:** `insta` snapshots use the normalized `{VAR}/...` notation so
-  they are identical on every OS. Dry-run plans will be snapshot-tested in M1.
+  they are identical on every OS. Scanner plans and CLI output are snapshot-tested.
 - **Rule tests:** `*.test.toml` files next to rules; see [RULES.md](RULES.md#rule-tests).
+- **Engine tests:** `crates/purgewise-engine/tests/` cover the scanner
+  (`scan.rs`), clean, undo, purge and crash recovery (`exec.rs`), and every
+  rule test file (`rule_tests.rs`). Each clean is followed by
+  `assert_only_removed`, each undo by `assert_unchanged`.
+- **CLI tests:** `crates/purgewise-cli/tests/cli.rs` runs the real binary.
+  Debug builds of the CLI honour `PURGEWISE_TEST_ROOT`, `PURGEWISE_TEST_OS` and
+  `PURGEWISE_TEST_DATA`, which point every path variable and the quarantine
+  into a sandbox. Release builds ignore them.

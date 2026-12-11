@@ -138,7 +138,9 @@ keychains, ...).
 
 ## Rule tests
 
-> Format defined now; the runner arrives with the scanner in M1.
+Tests run with `cargo test -p purgewise-engine --test rule_tests`. Every rule
+must have at least one case for every OS it has targets for; the test fails
+otherwise.
 
 Each rule file can have a test file next to it with the same name and a
 `.test.toml` extension, e.g. `rules/browsers/chrome.test.toml`. Tests need no

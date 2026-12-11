@@ -105,7 +105,7 @@ Rationale: small binaries and low RAM (important for a cleaner's image), memory 
 **Components**
 - **Rule engine:** declarative TOML rules. Each rule has a risk level: `safe`, `review`, `risky`. The schema is versioned and leaves room for a rule *kind* (cleanup today; settings tweaks and app equivalents later) so future tools share the same format, lint and PR flow.
 - **Scanner:** strictly read-only; produces a `CleanPlan` (items, sizes, reasons, risk). Parallel with `rayon`.
-- **Executor:** only acts on a confirmed plan; moves items to **quarantine**, writes a **journal** and supports **undo**. The journal is a generic **reversible operation** log: every operation records an `apply` and a `revert` step. File quarantine is the first operation type; settings and registry changes (future Tweaks) reuse the same mechanism. This is designed in M1.
+- **Executor:** only acts on a confirmed plan; moves items to **quarantine**, writes a **journal** and supports **undo**. The journal is a generic **reversible operation** log: every operation records an `apply` and a `revert` step. File quarantine is the first operation type; settings and registry changes (future Tweaks) reuse the same mechanism. Implemented in M1; see [ENGINE.md](ENGINE.md).
 - **Platform modules:** OS-specific code behind traits.
 - **Shared API:** the same engine API is used by the CLI and the desktop app.
 
@@ -176,7 +176,7 @@ purgewise-core/
 - Manual release testing on clean VMs (Win 10/11, last two macOS versions, Ubuntu LTS + Fedora).
 
 ## 10. CI/CD and workflow
-- **GitHub Actions**: `cargo fmt --check`, `clippy`, tests, rule lint. Linux and Windows run on every push/PR; while the repository is private, macOS runs weekly and on manual dispatch (back on every push once public).
+- **GitHub Actions**: `cargo fmt --check`, `clippy`, tests, rule lint and rule tests on Linux, Windows and macOS for every push/PR, plus a weekly run that catches new advisories.
 - **cargo-deny** for licenses, advisories and duplicate dependencies.
 - **Signed release builds on tag.**
 - **Conventional Commits**, protected `main`, squash merge, **release-please** for versioning and changelogs.
