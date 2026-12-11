@@ -179,13 +179,13 @@ fn check_target(issues: &mut Issues, loc: &str, risk: Risk, t: &Target) {
         }
     }
 
-    if let Some(age) = &t.min_age {
-        if parse_age(age).is_none() {
-            issues.push(
-                format!("{loc}.min_age"),
-                format!("invalid age {age:?}: use e.g. \"7d\" or \"12h\""),
-            );
-        }
+    if let Some(age) = &t.min_age
+        && parse_age(age).is_none()
+    {
+        issues.push(
+            format!("{loc}.min_age"),
+            format!("invalid age {age:?}: use e.g. \"7d\" or \"12h\""),
+        );
     }
 }
 

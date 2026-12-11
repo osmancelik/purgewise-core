@@ -8,13 +8,17 @@
 //! variables against the real system and scanning the filesystem are done by
 //! `purgewise-platform` and `purgewise-engine`.
 
+pub mod ruleset;
 pub mod schema;
+pub mod tests_file;
 pub mod validate;
 pub mod vars;
 
 use std::path::Path;
 
+pub use ruleset::{RuleSet, RuleSetError};
 pub use schema::{App, Category, Mode, Os, OsMap, Risk, Rule, RuleFile, Target};
+pub use tests_file::{RuleTests, TestCase, TestFile, parse_tests};
 pub use validate::{Issue, validate, validate_set};
 
 /// The highest rule file schema version this crate understands.

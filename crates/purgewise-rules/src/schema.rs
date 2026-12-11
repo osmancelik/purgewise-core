@@ -1,6 +1,6 @@
 //! Data types for rule files. They map one-to-one to the TOML format.
 
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 /// A rule file: one application and its cleanup rules.
 #[derive(Debug, Clone, Deserialize)]
@@ -129,7 +129,7 @@ pub struct Target {
 }
 
 /// Operating systems supported by rules.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Deserialize, Serialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Os {
     Windows,
@@ -139,10 +139,42 @@ pub enum Os {
 
 impl Os {
     pub const ALL: [Os; 3] = [Os::Windows, Os::Macos, Os::Linux];
+
+    /// Lowercase name as used in rule files: `windows`, `macos`, `linux`.
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Os::Windows => "windows",
+            Os::Macos => "macos",
+            Os::Linux => "linux",
+        }
+    }
+}
+
+impl std::fmt::Display for Os {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl Risk {
+    /// Lowercase name as used in rule files: `safe`, `review`, `risky`.
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Risk::Safe => "safe",
+            Risk::Review => "review",
+            Risk::Risky => "risky",
+        }
+    }
+}
+
+impl std::fmt::Display for Risk {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
 }
 
 /// How risky a rule is. Only `Safe` rules are enabled by default.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Deserialize, Serialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Risk {
     /// Regenerated automatically; no user-visible loss.
@@ -154,7 +186,7 @@ pub enum Risk {
 }
 
 /// Grouping shown in the UI.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, Serialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Category {
     System,
@@ -165,7 +197,7 @@ pub enum Category {
 }
 
 /// What gets removed for a matched path.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize, Serialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Mode {
     /// Remove matched files; directories themselves are kept.
