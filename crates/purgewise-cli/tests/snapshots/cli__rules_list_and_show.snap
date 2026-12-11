@@ -1,0 +1,7 @@
+---
+source: crates/purgewise-cli/tests/cli.rs
+expression: "stdout(&e.run(&[\"rules\", \"list\"]))"
+---
+ID            RISK    CATEGORY  NAME
+demo.cache    safe    app       Demo App — Cache
+demo.history  review  privacy   Demo App — History

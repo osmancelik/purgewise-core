@@ -1,0 +1,9 @@
+---
+source: crates/purgewise-cli/tests/cli.rs
+expression: stdout(&out)
+---
+RULE          RISK     ITEMS        SIZE  STATUS
+demo.cache    safe         2     2.1 KiB  ready
+demo.history  review       1        10 B  ready
+
+Total: 3 items (2.1 KiB) can be moved to quarantine.

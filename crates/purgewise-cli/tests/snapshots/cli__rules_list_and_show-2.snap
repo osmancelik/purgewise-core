@@ -1,0 +1,10 @@
+---
+source: crates/purgewise-cli/tests/cli.rs
+expression: "stdout(&e.run(&[\"rules\", \"show\", \"demo.history\"]))"
+---
+demo.history — Demo App History
+risk:     review
+category: privacy
+why:      Forgets recently opened files.
+target (linux): {XDG_DATA}/demo
+    paths:    recent.db

@@ -1,0 +1,12 @@
+---
+source: crates/purgewise-cli/tests/cli.rs
+expression: stdout(&out)
+---
+RULE        RISK     ITEMS        SIZE  STATUS
+demo.cache  safe         2     2.1 KiB  ready
+    why: Rebuilt by the app when needed.
+    {XDG_CACHE}/demo/a.bin (2.0 KiB)
+    {XDG_CACHE}/demo/b/c.bin (100 B)
+
+Total: 2 items (2.1 KiB) can be moved to quarantine.
+Run `purgewise clean` to move these items to quarantine. They can be restored for 7 days with `purgewise undo`.
