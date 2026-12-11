@@ -18,6 +18,16 @@ pub trait PathResolver {
     fn resolve(&self, var: &str) -> Option<PathBuf>;
 }
 
+impl<T: PathResolver + ?Sized> PathResolver for &T {
+    fn target_os(&self) -> Os {
+        (**self).target_os()
+    }
+
+    fn resolve(&self, var: &str) -> Option<PathBuf> {
+        (**self).resolve(var)
+    }
+}
+
 /// Resolves a `{VAR}/relative/path` string to an absolute path.
 ///
 /// Returns `None` if the string does not start with a variable, the variable
