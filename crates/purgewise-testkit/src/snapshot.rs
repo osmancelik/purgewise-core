@@ -67,6 +67,11 @@ impl Snapshot {
         self.entries.contains_key(path)
     }
 
+    /// All recorded normalized paths, sorted.
+    pub fn paths(&self) -> impl Iterator<Item = &str> {
+        self.entries.keys().map(String::as_str)
+    }
+
     /// The recorded entry for a normalized path.
     pub fn get(&self, path: &str) -> Option<&Entry> {
         self.entries.get(path)

@@ -1,0 +1,8 @@
+---
+source: crates/purgewise-engine/tests/scan.rs
+expression: out
+---
+rule chrome.cache [safe] Ready: 3 items, 5120 bytes
+  {LOCALAPPDATA}/Google/Chrome/User Data/Default/Cache/Cache_Data/f_000001 (1000 bytes)
+  {LOCALAPPDATA}/Google/Chrome/User Data/Default/Cache/Cache_Data/index (24 bytes)
+  {LOCALAPPDATA}/Google/Chrome/User Data/Profile 2/GPUCache/data_0 (4096 bytes)

@@ -1,0 +1,50 @@
+# Tests for chrome.toml. Format: see docs/RULES.md#rule-tests.
+
+[[case]]
+name = "windows: cache in default and extra profiles"
+os = "windows"
+rules = ["chrome.cache"]
+files = [
+  "{LOCALAPPDATA}/Google/Chrome/User Data/Default/Cache/Cache_Data/f_000001",
+  { path = "{LOCALAPPDATA}/Google/Chrome/User Data/Profile 2/GPUCache/data_0", size = 4096 },
+  "{LOCALAPPDATA}/Google/Chrome/User Data/Default/Code Cache/js/index",
+  # Look similar, must stay.
+  "{LOCALAPPDATA}/Google/Chrome/User Data/Default/Bookmarks",
+  "{LOCALAPPDATA}/Google/Chrome/User Data/Default/Cache/not-cache-data",
+  "{LOCALAPPDATA}/Google/Chrome/User Data/System Profile/GPUCache/data_0",
+]
+remove = [
+  "{LOCALAPPDATA}/Google/Chrome/User Data/Default/Cache/Cache_Data/f_000001",
+  "{LOCALAPPDATA}/Google/Chrome/User Data/Default/Code Cache/js/index",
+  "{LOCALAPPDATA}/Google/Chrome/User Data/Profile 2/GPUCache/data_0",
+]
+
+[[case]]
+name = "macos: cache lives under Caches, profile data elsewhere"
+os = "macos"
+rules = ["chrome.cache"]
+files = [
+  "{APP_SUPPORT}/Google/Chrome/Default/Bookmarks",
+  "{CACHES}/Google/Chrome/Default/Cache/Cache_Data/f_000001",
+  "{CACHES}/Google/Chrome/Profile 1/Code Cache/wasm/index",
+  "{CACHES}/Google/Chrome/Crashpad/settings.dat",
+]
+remove = [
+  "{CACHES}/Google/Chrome/Default/Cache/Cache_Data/f_000001",
+  "{CACHES}/Google/Chrome/Profile 1/Code Cache/wasm/index",
+]
+
+[[case]]
+name = "linux: cache under XDG cache"
+os = "linux"
+rules = ["chrome.cache"]
+files = [
+  "{XDG_CONFIG}/google-chrome/Default/Bookmarks",
+  "{XDG_CACHE}/google-chrome/Default/Cache/Cache_Data/f_000001",
+  "{XDG_CACHE}/google-chrome/Profile 3/Code Cache/js/index",
+  "{XDG_CACHE}/google-chrome/Default/Other/keep",
+]
+remove = [
+  "{XDG_CACHE}/google-chrome/Default/Cache/Cache_Data/f_000001",
+  "{XDG_CACHE}/google-chrome/Profile 3/Code Cache/js/index",
+]
